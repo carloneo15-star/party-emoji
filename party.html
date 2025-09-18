@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>🥳 Animation</title>
+  <style>
+    body {
+      background: #fff; /* Weißer Hintergrund */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      color: black; /* Textfarbe auf schwarz ändern */
+      font-family: sans-serif;
+    }
+
+    .party-emoji {
+      font-size: 100px;
+      animation: dance 1s infinite alternate ease-in-out;
+    }
+
+    @keyframes dance {
+      0%   { transform: rotate(-10deg) scale(1); }
+      50%  { transform: rotate(10deg) scale(1.1); }
+      100% { transform: rotate(-10deg) scale(1); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      opacity: 0.8;
+      top: -10px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="party-emoji">🥳</div>
+
+  <script>
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.left = random(0, window.innerWidth) + "px";
+      confetti.style.backgroundColor = `hsl(${random(0,360)}, 100%, 50%)`;
+      confetti.style.animationDuration = random(2, 4) + "s";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 4000);
+    }
+
+    setInterval(createConfetti, 200);
+  </script>
+</body>
+</html>
